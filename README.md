@@ -1,4 +1,4 @@
-# ესპანური თამაშით · Spanish through games
+# Learn Spanish with fun · ესპანური თამაშით
 
 უფასო, ღია კოდის აპი ტურისტული ესპანურის სასწავლად ქართულენოვანთათვის.
 A free, open-source app for Georgian speakers learning tourist-level Spanish.
