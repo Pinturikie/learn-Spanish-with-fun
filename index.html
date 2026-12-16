@@ -129,7 +129,7 @@ body.playing #stage{display:block}body.playing #games,body.playing #prog,body.pl
 .dw .tip{grid-column:1/-1;margin-top:4px;font-size:13px;padding:6px 10px}
 .lv{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:4px}
 /* learn card */
-#learn{padding-bottom:0}
+#learn{padding-bottom:0}#learn+#games{padding-top:clamp(20px,3vw,40px)}
 .lc{background:var(--blue);color:#fff;border-radius:30px;padding:clamp(20px,4vw,40px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
 .lc h2{color:#fff;margin-bottom:8px}
 .lc p{margin:0 0 16px}
@@ -237,12 +237,12 @@ footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute);text-align:ce
  </svg>
 </div></header>
 
+<section id="learn" class="band"><div class="wrap"><div class="lc" id="lc"></div></div></section>
+
 <section id="games" class="band"><div class="wrap">
  <h2>აირჩიე თამაში</h2>
  <div class="grid" id="gameGrid"></div>
 </div></section>
-
-<section id="learn" class="band"><div class="wrap"><div class="lc" id="lc"></div></div></section>
 
 <section id="path" class="band"><div class="wrap">
  <h2>შენი გზა</h2>
@@ -468,8 +468,8 @@ oye|მისმინე / ერთი წამით|👂|ოიე|ყუ�
 const GAMES=[
 {id:'learn',name:'ახალი სიტყვები',hidden:true},
 {id:'flash',name:'ფლეშ ბარათები',d:'გადააბრუნე ბარათი და თავად შეაფასე, იცოდი თუ არა',c:'c0'},
-{id:'quiz',name:'ქვიზი',d:'4 პასუხიდან აირჩიე სწორი თარგმანი',c:'c1'},
 {id:'listen',name:'მოსმენა',d:'მოუსმინე ესპანურ სიტყვას და გამოიცანი',c:'c2'},
+{id:'quiz',name:'ქვიზი',d:'4 პასუხიდან აირჩიე სწორი თარგმანი',c:'c1'},
 {id:'match',name:'დაწყვილება',d:'სწრაფად შეაერთე 6 წყვილი',c:'c3',low:true},
 {id:'build',name:'ააწყვე სიტყვა',d:'აირეულ ასოებს სწორი რიგი მიეცი',c:'c4'},
 {id:'type',name:'დაწერე',d:'წაიკითხე ქართულად, დაწერე ესპანურად',c:'c5'},

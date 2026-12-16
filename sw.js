@@ -1,5 +1,5 @@
 // Offline support: keeps the app working without internet after the first visit.
-const CACHE = 'espanol-v1';
+const CACHE = 'espanol-v2';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'vendor/ts-fsrs-6.0.1.umd.js',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
