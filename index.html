@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ესპანური თამაშით</title>
+<meta name="description" content="უფასო თამაშები ტურისტული ესპანურის სასწავლად, ქართული თარგმანით: ბარათები, ქვიზი, მოსმენა, წყვილები და სხვა.">
+<meta name="theme-color" content="#ffc93c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ესპანური">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+Georgian:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdf6,#16130c);--ink:light-dark(#1c1a16,#f6efdc);--mute:light-dark(#5d574b,#b9ae94);
+--sun:light-dark(#ffc83d,#e9ad16);--sunInk:#1c1a16;--blue:light-dark(#1f4fb4,#4d7ff0);--red:light-dark(#e23d3d,#ff6363);
+--panel:light-dark(#ffffff,#221d13);--line:light-dark(#ece4cf,#3a3222);--ok:light-dark(#178a4c,#3ccf7d);--soft:light-dark(#fff3cf,#2c2412)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans Georgian",system-ui,sans-serif;overflow-x:clip}
+.es,h1,h2,.big{font-family:Fredoka,"Noto Sans Georgian",system-ui,sans-serif}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 16px;background:var(--soft)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink)}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 8px;font-weight:700}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.1;margin:0 0 16px}
+/* hero */
+#hero{background:var(--sun);color:var(--sunInk)}
+#hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
+#hero p{margin:0 0 16px;max-width:52ch}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 16px}
+.stat{background:#fff9e6;border-radius:16px;padding:10px 12px}
+.stat b{display:block;font:700 clamp(24px,3vw,32px)/1.1 Fredoka,sans-serif}
+.stat span{font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#fff9e6;color:#1c1a16;font-size:15px;padding:6px 14px}
+.chip[aria-pressed=true]{background:#1c1a16;color:#ffc83d}
+#hero svg{width:100%;height:auto;display:block}
+.opts{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:12px;font-size:14px}
+.opts label{display:flex;gap:6px;align-items:center;min-height:44px}
+.opts input{min-height:auto;width:20px;height:20px}
+@media(max-width:760px){#hero .wrap{grid-template-columns:1fr}#hero svg{max-height:200px;order:-1}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* games */
+#games .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.game{display:flex;flex-direction:column;align-items:flex-start;text-align:start;gap:4px;padding:16px;border-radius:22px;color:#fff;min-height:190px;position:relative;overflow:hidden}
+.game svg{width:64px;height:64px;margin-bottom:6px}
+.game b{font:600 22px/1.2 Fredoka,"Noto Sans Georgian",sans-serif}
+.game span{font-size:14px;opacity:.95}
+.game em{font-style:normal;font-size:13px;margin-top:auto;background:rgba(0,0,0,.18);padding:2px 10px;border-radius:99px}
+.game:hover{transform:translateY(-2px)}
+.c0{background:#1f4fb4}.c1{background:#e23d3d}.c2{background:#0f7b6c}.c3{background:#c2410c}.c4{background:#7c3aed}.c5{background:#334155}.c6{background:#db2777}
+/* stage */
+#stage{display:none}
+body.playing #stage{display:block}body.playing #games,body.playing #prog,body.playing #dict,body.playing #path,body.playing #learn{display:none}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.bar .grow{flex:1}
+.pill{background:var(--soft);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600}
+.board{background:var(--panel);border:2px solid var(--line);border-radius:26px;padding:clamp(16px,4vw,36px);max-width:760px;margin:0 auto;text-align:center}
+.pic{font-size:clamp(56px,10vw,84px);line-height:1.1}
+.word{font:600 clamp(30px,6vw,46px)/1.1 Fredoka,"Noto Sans Georgian",sans-serif;margin:8px 0;overflow-wrap:anywhere}
+.sub{color:var(--mute);font-size:15px}
+.tip{background:var(--soft);border-radius:14px;padding:10px 14px;margin-top:12px;text-align:start;font-size:15px}
+.tip b{color:var(--blue)}
+.ans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.ans button{background:var(--soft);font-size:17px;padding:12px;min-height:60px;border:2px solid transparent}
+.ans button.ok,.tiles button.ok{background:var(--ok);color:#fff}
+.ans button.no{background:var(--red);color:#fff}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.pri{background:var(--blue);color:#fff;font-weight:600}
+.dan{background:var(--red);color:#fff;font-weight:600}
+.okb{background:var(--ok);color:#fff;font-weight:600}
+.say{background:var(--sun);color:#1c1a16;border-radius:99px;min-width:44px;padding:6px 12px;font-weight:600}
+.flip{cursor:pointer;min-height:280px;display:flex;flex-direction:column;justify-content:center}
+.prog{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:16px}
+.prog i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tiles button{min-height:56px;font-size:17px;background:var(--soft);border:2px solid transparent}
+.tiles button.sel{border-color:var(--blue);background:light-dark(#dbe6ff,#1d2c55)}
+.tiles button.gone{visibility:hidden}
+.tiles button.bad{background:var(--red);color:#fff}
+.slots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.slots button,.letters button{min-width:44px;min-height:52px;padding:4px 8px;font:600 24px/1 Fredoka,sans-serif;text-transform:lowercase}
+.slots button{background:var(--panel);border:2px dashed var(--mute)}
+.slots button.f{border-style:solid;border-color:var(--blue)}
+.slots .sp{width:18px}
+.letters{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.letters button{background:var(--sun);color:#1c1a16}
+.letters button:disabled{opacity:.2}
+.keys{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.keys button{min-width:44px;font:600 20px Fredoka,sans-serif;padding:4px}
+#typeIn{width:100%;max-width:420px;text-align:center;font:600 24px Fredoka,sans-serif;margin-top:14px}
+.timer{font:700 40px/1 Fredoka,sans-serif;color:var(--red)}
+.fb{min-height:28px;margin-top:10px;font-weight:600}
+.fb.good{color:var(--ok)}.fb.bad{color:var(--red)}
+.end .big{font-size:64px;font-weight:700;line-height:1;color:var(--blue)}
+.miss{list-style:none;padding:0;margin:14px 0 0;text-align:start}
+.miss li{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.miss li span{flex:1}
+/* progress */
+#prog{background:var(--blue);color:#fff}
+#prog .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+@media(max-width:760px){#prog .wrap{grid-template-columns:1fr}}
+.tb{margin-bottom:12px}
+.tb div{display:flex;justify-content:space-between;font-size:15px}
+.tb .t{height:14px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}
+.tb .t i{display:block;height:100%;background:#ffc83d}
+.boxes{display:flex;gap:6px;align-items:flex-end;height:120px;margin-top:8px}
+.boxes div{flex:1;background:#ffc83d;border-radius:8px 8px 0 0;min-height:4px;position:relative}
+.boxes div span{position:absolute;top:-22px;left:0;right:0;text-align:center;font-size:13px}
+.blab{display:flex;gap:6px;font-size:13px}.blab span{flex:1;text-align:center}
+#addForm{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#addForm input{flex:1 1 140px;color:#1c1a16;background:#fff;border-color:transparent}
+#addForm button{background:#ffc83d;color:#1c1a16;font-weight:600}
+.note{font-size:13px;opacity:.85;margin-top:8px}
+/* dictionary */
+#dictQ{width:100%;max-width:380px;margin-bottom:14px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.dw{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:12px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center}
+.dw .p{font-size:30px;grid-row:span 2}
+.dw .es{font-weight:600;font-size:19px;overflow-wrap:anywhere}
+.dw .k{font-size:14px;color:var(--mute)}
+.dw .tip{grid-column:1/-1;margin-top:4px;font-size:13px;padding:6px 10px}
+.lv{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:4px}
+/* learn card */
+#learn{padding-bottom:0}
+.lc{background:var(--blue);color:#fff;border-radius:30px;padding:clamp(20px,4vw,40px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+.lc h2{color:#fff;margin-bottom:8px}
+.lc p{margin:0 0 16px}
+.lc .go{background:#ffc83d;color:#1c1a16;font:600 22px Fredoka,"Noto Sans Georgian",sans-serif;padding:14px 28px;border-radius:18px;min-height:60px}
+.lc .rv2{background:rgba(255,255,255,.16);color:#fff;font-weight:600;min-height:60px}
+.lc .btns{display:flex;gap:10px;flex-wrap:wrap}
+.nw{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.nw div{background:rgba(255,255,255,.13);border-radius:16px;padding:10px;text-align:center}
+.nw i{display:block;font-style:normal;font-size:34px;line-height:1.2}
+.nw b{display:block;font:600 18px Fredoka,sans-serif;overflow-wrap:anywhere}
+.nw small{opacity:.85;font-size:13px}
+@media(max-width:760px){.lc{grid-template-columns:1fr}}
+/* path */
+#path{background:var(--soft)}
+.node{display:flex;align-items:center;gap:14px;width:max-content;max-width:100%;background:none;padding:0;text-align:start;min-height:auto;border-radius:999px}
+.node .ring{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-size:36px;background:conic-gradient(var(--sun) calc(var(--p)*1%),var(--line) 0);position:relative;flex:none}
+.node .ring::before{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--panel)}
+.node .ring span{position:relative}
+.node .ck{position:absolute;right:-2px;bottom:-2px;width:28px;height:28px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:16px;font-weight:700}
+.node b{display:block;font-size:19px}.node small{color:var(--mute);font-size:14px}
+.node.cur .ring{box-shadow:0 0 0 4px var(--blue)}
+.pr{position:relative}
+.pr .n{display:flex}
+.conn{display:block;width:100%;height:46px}
+.conn path{fill:none;stroke:var(--sun);stroke-width:7;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.week{display:flex;gap:6px;align-items:center;background:#fff9e6;border-radius:99px;padding:6px 14px;width:max-content;max-width:100%;margin-bottom:14px;font-size:14px;color:#1c1a16;flex-wrap:wrap}
+.week i{width:20px;height:20px;border-radius:50%;border:2px solid #d9a400;display:inline-block}
+.week i.on{background:#e23d3d;border-color:#e23d3d}
+/* settings */
+#setBox{margin-top:10px;background:#fff9e6;color:#1c1a16;border-radius:18px;padding:4px 16px}
+#setBox summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.seg{display:flex;background:#f1e6c4;border-radius:14px;padding:4px;gap:4px;margin:4px 0 12px}
+.seg button{flex:1;min-height:40px;padding:4px;background:none;color:#1c1a16}
+.seg button[aria-pressed=true]{background:#fff;font-weight:700}
+.tg{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;border-top:1px solid #f1e6c4}
+.tg input{width:22px;height:22px;flex:none}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.rv{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:22px;color:#fff;text-decoration:none}
+.rv b{font:600 24px/1.1 Fredoka,sans-serif}.rv em{font-style:normal;font-weight:600;margin-top:auto}
+#ytLinks a{background:var(--soft);color:var(--ink);text-decoration:none;display:flex;align-items:center}
+body.playing #real,body.playing #hero{display:none}
+footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute);text-align:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.game:hover{transform:none}}
+@keyframes pop{0%{transform:scale(.96)}100%{transform:scale(1)}}
+.board{animation:pop .18s ease-out}
+</style>
+</head>
+<body>
+<header id="hero" class="band"><div class="wrap">
+ <div>
+  <h1>ესპანური თამაშით</h1>
+  <p>ტურისტული ესპანური 7 თამაშში. რაც გავიწყდება, უფრო ხშირად დაგიბრუნდება. ყოველ სიტყვას აქვს სურათი, ქართული გამოთქმა და რჩევა, როგორ ამბობენ ესპანელები ნამდვილად.</p>
+  <div class="stats" id="stats"></div>
+  <div class="week" id="week"></div>
+  <div class="chips" id="topics" role="group" aria-label="თემა"></div>
+  <div class="opts">
+   <label><input type="checkbox" id="slow"> ნელი გამოთქმა</label>
+   <label><input type="checkbox" id="auto" checked> სიტყვის ავტომატურად წაკითხვა</label>
+   <span id="sync"></span>
+  </div>
+  <details id="setBox"><summary>სწავლის პარამეტრები</summary>
+   <div>ახალი სიტყვები ერთ გაკვეთილზე</div><div class="seg" data-set="nw"></div>
+   <div>სიტყვები ერთ თამაშში</div><div class="seg" data-set="n"></div>
+   <div>სწრაფი რაუნდის ხანგრძლივობა (წამი)</div><div class="seg" data-set="speed"></div>
+   <label class="tg">მოსმენის თამაში<input type="checkbox" data-tg="audio"></label>
+   <label class="tg">ახალი სიტყვის ჩვენება ტესტამდე<input type="checkbox" data-tg="preview"></label>
+   <label class="tg">სიტყვის აწყობის თამაში<input type="checkbox" data-tg="build"></label>
+   <label class="tg">წერის თამაში<input type="checkbox" data-tg="type"></label>
+  </details>
+ </div>
+ <svg viewBox="0 0 420 300" role="img" aria-label="ესპანური ქუჩა: თეთრი სახლები, ლურჯი კარები, კაფე ქოლგით და მზე">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a3"/><stop offset="1" stop-color="#ffd25e"/></linearGradient></defs>
+  <rect width="420" height="300" rx="28" fill="url(#sky)"/>
+  <circle cx="330" cy="70" r="42" fill="#fff4cf"/><circle cx="330" cy="70" r="32" fill="#ff9f1c"/>
+  <path d="M0 190 Q90 150 180 175 T420 160 V300 H0Z" fill="#f2c57a"/>
+  <g>
+   <rect x="20" y="120" width="110" height="140" fill="#fffaf0"/><rect x="20" y="120" width="18" height="140" fill="#ece0c8"/>
+   <path d="M12 124 L75 92 L138 124Z" fill="#c2410c"/><path d="M75 92 L138 124 H118Z" fill="#9a3412"/>
+   <path d="M60 260 V215 a15 15 0 0 1 30 0 V260Z" fill="#1f4fb4"/><rect x="40" y="150" width="22" height="26" rx="3" fill="#1f4fb4"/><rect x="92" y="150" width="22" height="26" rx="3" fill="#1f4fb4"/>
+   <circle cx="51" cy="182" r="7" fill="#e23d3d"/><circle cx="103" cy="182" r="7" fill="#e23d3d"/><circle cx="58" cy="180" r="5" fill="#16a34a"/>
+  </g>
+  <g>
+   <rect x="140" y="140" width="90" height="120" fill="#fff"/><rect x="140" y="140" width="14" height="120" fill="#ece0c8"/>
+   <rect x="134" y="134" width="102" height="10" fill="#e9d9b8"/>
+   <rect x="162" y="165" width="20" height="30" rx="10" fill="#1f4fb4"/><rect x="196" y="165" width="20" height="30" rx="10" fill="#1f4fb4"/>
+   <rect x="166" y="215" width="44" height="45" fill="#7c2d12"/>
+   <g fill="#1f4fb4"><rect x="140" y="200" width="90" height="8"/></g>
+   <g fill="#fff"><rect x="146" y="202" width="4" height="4"/><rect x="158" y="202" width="4" height="4"/><rect x="170" y="202" width="4" height="4"/><rect x="182" y="202" width="4" height="4"/><rect x="194" y="202" width="4" height="4"/><rect x="206" y="202" width="4" height="4"/><rect x="218" y="202" width="4" height="4"/></g>
+  </g>
+  <g>
+   <path d="M260 175 Q320 130 380 175Z" fill="#e23d3d"/><path d="M290 175 Q320 135 320 175Z" fill="#fff"/><path d="M320 175 Q350 140 350 175" fill="#c22d2d"/>
+   <rect x="318" y="173" width="4" height="78" fill="#5b4636"/>
+   <ellipse cx="320" cy="252" rx="48" ry="8" fill="#5b4636"/><rect x="316" y="252" width="8" height="30" fill="#5b4636"/>
+   <ellipse cx="320" cy="290" rx="60" ry="7" fill="#d8a95a"/>
+   <rect x="292" y="236" width="18" height="14" rx="3" fill="#fff"/><path d="M310 240 q7 0 6 6 q-1 4 -6 3" fill="none" stroke="#fff" stroke-width="3"/>
+   <path d="M296 232 q2 -6 0 -10 M303 232 q2 -6 0 -10" stroke="#8a6d4e" stroke-width="2" fill="none"/>
+   <path d="M334 250 L340 222 L354 222 L348 250Z" fill="#fde68a" opacity=".9"/>
+   <rect x="250" y="250" width="6" height="40" fill="#1f4fb4"/><rect x="384" y="250" width="6" height="40" fill="#1f4fb4"/>
+  </g>
+  <g font-family="Fredoka,sans-serif" font-weight="600">
+   <rect x="250" y="190" width="70" height="28" rx="8" fill="#1c1a16"/><text x="285" y="209" fill="#ffc83d" font-size="15" text-anchor="middle">CAFÉ</text>
+   <path d="M22 52 h120 a12 12 0 0 1 12 12 v30 a12 12 0 0 1 -12 12 h-80 l-16 14 v-14 h-24 a12 12 0 0 1 -12 -12 v-30 a12 12 0 0 1 12 -12z" fill="#fff"/>
+   <text x="82" y="86" font-size="22" fill="#1f4fb4" text-anchor="middle">¡Hola!</text>
+  </g>
+ </svg>
+</div></header>
+
+<section id="games" class="band"><div class="wrap">
+ <h2>აირჩიე თამაში</h2>
+ <div class="grid" id="gameGrid"></div>
+</div></section>
+
+<section id="learn" class="band"><div class="wrap"><div class="lc" id="lc"></div></div></section>
+
+<section id="path" class="band"><div class="wrap">
+ <h2>შენი გზა</h2>
+ <p class="sub" style="margin-top:-8px">თემები რიგრიგობით. დააჭირე თემას, რომ ისწავლო. თემა ითვლება გავლილად, როცა 80%-ს მიაღწევ.</p>
+ <div id="pathList"></div>
+</div></section>
+
+<section id="stage" class="band"><div class="wrap">
+ <div class="bar"><button id="back">← თამაშები</button><b class="grow" id="gName"></b><span class="pill" id="gScore"></span></div>
+ <div id="gBody"></div>
+</div></section>
+
+<section id="prog" class="band"><div class="wrap">
+ <div>
+  <h2>შენი პროგრესი</h2>
+  <div id="topicBars"></div>
+ </div>
+ <div>
+  <h2>სიტყვები დონეების მიხედვით</h2>
+  <div class="boxes" id="boxes"></div>
+  <div class="blab"><span>ახალი</span><span>1</span><span>2</span><span>3</span><span>4</span><span>ნასწავლი</span></div>
+  <p class="note">გამეორებას FSRS ალგორითმი გეგმავს (როგორც Anki-ში): ითვლის, როდის დაიწყებ სიტყვის დავიწყებას, და სწორედ მაშინ გიბრუნებს. შეცდომის შემდეგ სიტყვა 10 წუთში ისევ გამოჩნდება.</p>
+  <h2 style="margin-top:24px">დაამატე შენი სიტყვა</h2>
+  <form id="addForm"><input id="addEs" placeholder="ესპანურად, მაგ. la playa" autocomplete="off"><input id="addKa" placeholder="ქართულად, მაგ. პლაჟი" autocomplete="off"><button>დამატება</button></form>
+  <p class="note" id="mineNote"></p>
+ </div>
+</div></section>
+
+<section id="real" class="band"><div class="wrap">
+ <h2>ნამდვილი ესპანელები ვიდეოში</h2>
+ <p class="sub" style="margin-top:-8px">ამ გვერდში YouTube-ის ვიდეოს ჩასმა შეუძლებელია, ამიტომ ბმულები ახალ ფანჯარაში გაიხსნება. ჯერ აქ ისწავლე თემის სიტყვები, მერე უყურე, როგორ ამბობენ ქუჩაში.</p>
+ <div class="rgrid">
+  <a class="rv c1" href="https://www.youtube.com/@EasySpanish" target="_blank" rel="noopener"><b>Easy Spanish</b><span>ქუჩის ინტერვიუები ესპანეთსა და მექსიკაში, ესპანური და ინგლისური სუბტიტრებით. ნამდვილი, ცოცხალი მეტყველება.</span><em>YouTube ↗</em></a>
+  <a class="rv c0" href="https://www.youtube.com/@DreamingSpanish" target="_blank" rel="noopener"><b>Dreaming Spanish</b><span>ნეიტივები ძალიან მარტივად ლაპარაკობენ და ნახატებით ხსნიან. დაიწყე „Superbeginner“ და „Beginner“ ვიდეოებით.</span><em>YouTube ↗</em></a>
+ </div>
+ <p style="margin:18px 0 8px;font-weight:600">მოძებნე ვიდეო თემის მიხედვით:</p>
+ <div class="chips" id="ytLinks"></div>
+</div></section>
+
+<section id="dict" class="band"><div class="wrap">
+ <h2>ლექსიკონი</h2>
+ <input id="dictQ" type="search" placeholder="მოძებნე ესპანურად ან ქართულად">
+ <div class="dgrid" id="dgrid"></div>
+</div></section>
+<footer>გამოთქმა ესპანეთის ვარიანტით არის ქართული ასოებით (ლათინურ ამერიკაში c/z „ს“-ს ჰგავს). ხმას ბრაუზერი კითხულობს. გამეორების ალგორითმი: <a href="https://github.com/open-spaced-repetition/ts-fsrs" target="_blank" rel="noopener">ts-fsrs</a> (FSRS, MIT ლიცენზია), იგივე, რასაც Anki იყენებს.</footer>
+
+<script src="vendor/ts-fsrs-6.0.1.umd.js"></script>
+<script>
+{
+/* ===== Vocabulary: add topics or lines here. Format: español | ქართული | picture | pronunciation | native tip (optional) ===== */
+const TOPICS=[
+{id:'greet',name:'მისალმება',words:`
+hola|გამარჯობა|👋|ოლა|h არ გამოითქმის. ნეიტივები ხშირად ერთად ამბობენ: „¡Hola! ¿Qué tal?“
+buenos días|დილა მშვიდობისა|🌅|ბუენოს დიას|ესპანეთში ამბობენ დაახლოებით 13:00-მდე.
+buenas tardes|შუადღე მშვიდობისა|🌇|ბუენას ტარდეს|სადილიდან დაბნელებამდე, ესპანეთში ზაფხულში 21:00-მდეც.
+buenas noches|საღამო მშვიდობისა / ღამე მშვიდობისა|🌙|ბუენას ნოჩეს|მისალმებაც არის და დამშვიდობებაც.
+adiós|ნახვამდის|🙋|ადიოს|
+hasta luego|მოგვიანებით გნახავ|👋|ასტა ლუეგო|ესპანეთში ჩვეულებრივი დამშვიდობებაა, მაღაზიიდან გასვლისასაც ამბობენ.
+por favor|გთხოვთ|🙏|პორ ფაბორ|v ჟღერს როგორც „ბ“.
+gracias|მადლობა|😊|გრათიას|ესპანეთში ce/ci/z ჟღერს როგორც ინგლისური th, ლათინურ ამერიკაში „გრასიას“.
+muchas gracias|დიდი მადლობა|🥰|მუჩას გრათიას|
+de nada|არაფრის|🤝|დე ნადა|
+perdón|ბოდიში|🙇|პერდონ|ხალხში გასავლელად: „¡Perdón!“ ან „Con permiso“.
+lo siento|ვწუხვარ|😔|ლო სიენტო|ნამდვილი ბოდიშისთვის, როცა რამე დააშავე.
+sí|კი|✅|სი|
+no|არა|❌|ნო|
+¿Qué tal?|როგორ ხარ?|🙂|კე ტალ|ბევრად ხშირია, ვიდრე სახელმძღვანელოს „¿Cómo estás?“
+muy bien|ძალიან კარგად|👍|მუი ბიენ|
+me llamo|მე მქვია|🪪|მე იამო|ll ესპანეთში ჟღერს როგორც „ი“: „Me llamo Zura“.
+mucho gusto|სასიამოვნოა|🤝|მუჩო გუსტო|ესპანეთში ნაცნობობისას ხშირად ლოყაზე ორჯერ კოცნიან.
+no entiendo|ვერ გავიგე|🤔|ნო ენტიენდო|
+¿Hablas inglés?|ინგლისური იცი?|🇬🇧|აბლას ინგლეს|უცნობთან უფრო თავაზიანია „¿Habla inglés?“
+más despacio|უფრო ნელა|🐢|მას დესპათიო|„Más despacio, por favor“ ყველაზე გამოსადეგი ფრაზაა!
+señor|ბატონი|👨|სენიორ|
+señora|ქალბატონი|👩|სენიორა|
+amigo|მეგობარი|🧑‍🤝‍🧑|ამიგო|`},
+{id:'cafe',name:'კაფე და საჭმელი',words:`
+café|ყავა|☕|კაფე|ესპანეთში „un café“ ესპრესოა.
+café con leche|ყავა რძით|🥛|კაფე კონ ლეჩე|ესპანელების საყვარელი საუზმის ყავა.
+cortado|ესპრესო ცოტა რძით|☕|კორტადო|
+agua|წყალი|💧|აგუა|ონკანის წყალი: „agua del grifo“, უფასოა.
+agua con gas|გაზიანი წყალი|🫧|აგუა კონ გას|უგაზო: „agua sin gas“.
+cerveza|ლუდი|🍺|თერბეთა|ბარში ხშირად უკვეთავენ „una caña“.
+una caña|ჭიქა ჩამოსხმული ლუდი|🍻|უნა კანია|ñ ჟღერს როგორც „ნი“. ესპანური ბარის კლასიკა.
+vino tinto|წითელი ღვინო|🍷|ბინო ტინტო|თეთრი ღვინო: „vino blanco“.
+zumo de naranja|ფორთოხლის წვენი|🍊|თუმო დე ნარანხა|j ჟღერს როგორც „ხ“. ლათინურ ამერიკაში წვენი „jugo“-ა.
+pan|პური|🍞|პან|
+queso|ყველი|🧀|კესო|
+jamón|ხამონი (გამხმარი ლორი)|🍖|ხამონ|
+pollo|ქათამი|🍗|პოიო|
+pescado|თევზი (კერძი)|🐟|პესკადო|ცოცხალი თევზი „pez“-ია.
+carne|ხორცი|🥩|კარნე|
+ensalada|სალათი|🥗|ენსალადა|
+sopa|წვნიანი|🍲|სოპა|
+postre|დესერტი|🍰|პოსტრე|
+helado|ნაყინი|🍦|ელადო|
+desayuno|საუზმე|🥐|დესაიუნო|
+menú del día|დღის მენიუ|📋|მენუ დელ დია|სადილის იაფი კომპლექსი: ორი კერძი, დესერტი და სასმელი.
+la carta|მენიუ|📖|ლა კარტა|„¿Me trae la carta?“ ნიშნავს „მენიუს მომიტანთ?“
+la cuenta|ანგარიში|🧾|ლა კუენტა|„La cuenta, por favor“ ან ჰაერში ხელმოწერის ჟესტი.
+camarero|ოფიციანტი|🤵|კამარერო|ოფიციანტს ხშირად უბრალოდ „¡Perdona!“-თი მიმართავენ.
+una mesa para dos|მაგიდა ორისთვის|🪑|უნა მესა პარა დოს|
+¿Me pones...?|მომეცით...?|🙋|მე პონეს|ესპანეთის ბარში ასე უკვეთავენ: „¿Me pones un café?“
+está muy rico|ძალიან გემრიელია|😋|ესტა მუი რიკო|
+¡Buen provecho!|შეგერგოთ!|🍽️|ბუენ პრობეჩო|ესპანეთში უცნობებსაც ეუბნებიან, როცა მათ მაგიდას ჩაუვლიან.`},
+{id:'hotel',name:'სასტუმრო',words:`
+hotel|სასტუმრო|🏨|ოტელ|h არ ისმის.
+habitación|ოთახი|🛏️|აბიტათიონ|
+tengo una reserva|ჯავშანი მაქვს|📅|ტენგო უნა რესერბა|
+llave|გასაღები|🔑|იაბე|
+cama|საწოლი|🛌|კამა|
+baño|აბაზანა, ტუალეტი|🚽|ბანიო|„¿Dónde está el baño?“ ნიშნავს „სად არის ტუალეტი?“
+ducha|შხაპი|🚿|დუჩა|
+toalla|პირსახოცი|🛁|ტოაია|
+ascensor|ლიფტი|🛗|ასთენსორ|
+piso|სართული|🏢|პისო|ესპანეთში „piso“ ბინასაც ნიშნავს.
+recepción|მისაღები|🛎️|რეთეპთიონ|
+habitación doble|ორადგილიანი ოთახი|👫|აბიტათიონ დობლე|
+desayuno incluido|საუზმე ფასში შედის|🍳|დესაიუნო ინკლუიდო|
+aire acondicionado|კონდიციონერი|❄️|აირე აკონდითიონადო|სასაუბროში უბრალოდ „el aire“.
+la contraseña|პაროლი|🔒|ლა კონტრასენია|„¿Cuál es la contraseña del wifi?“ wifi ესპანეთში „უიფი“ ჟღერს.
+salida|გასასვლელი|🚪|სალიდა|
+entrada|შესასვლელი|➡️|ენტრადა|ასევე „ბილეთი“ (მუზეუმში, კონცერტზე).
+maleta|ჩემოდანი|🧳|მალეტა|
+pasaporte|პასპორტი|🛂|პასაპორტე|
+limpio|სუფთა|✨|ლიმპიო|
+almohada|ბალიში|💤|ალმოადა|`},
+{id:'go',name:'ტრანსპორტი და გზა',words:`
+aeropuerto|აეროპორტი|✈️|აეროპუერტო|
+avión|თვითმფრინავი|🛫|აბიონ|
+vuelo|ფრენა, რეისი|🛬|ბუელო|
+tren|მატარებელი|🚆|ტრენ|
+estación|სადგური|🚉|ესტათიონ|
+autobús|ავტობუსი|🚌|აუტობუს|სასაუბროში ხშირად „el bus“.
+parada|გაჩერება|🚏|პარადა|
+metro|მეტრო|🚇|მეტრო|
+taxi|ტაქსი|🚕|ტაქსი|
+coche|მანქანა|🚗|კოჩე|ლათინურ ამერიკაში „carro“ ან „auto“.
+billete|ბილეთი|🎫|ბიიეტე|ლათინურ ამერიკაში „boleto“.
+ida y vuelta|იქით და უკან|🔁|იდა ი ბუელტა|ერთი მიმართულებით: „solo ida“.
+andén|ბაქანი|🛤️|ანდენ|
+¿Dónde está...?|სად არის...?|📍|დონდე ესტა|ყველაზე საჭირო კითხვა: „¿Dónde está la estación?“
+a la derecha|მარჯვნივ|👉|ა ლა დერეჩა|
+a la izquierda|მარცხნივ|👈|ა ლა ითკიერდა|
+todo recto|პირდაპირ|⬆️|ტოდო რექტო|ლათინურ ამერიკაში „derecho“.
+cerca|ახლოს|🤏|თერკა|
+lejos|შორს|🔭|ლეხოს|
+calle|ქუჩა|🛣️|კაიე|
+plaza|მოედანი|⛲|პლათა|
+mapa|რუკა|🗺️|მაპა|
+¿A qué hora sale?|რომელ საათზე გადის?|🕒|ა კე ორა სალე|`},
+{id:'shop',name:'საყიდლები',words:`
+tienda|მაღაზია|🏪|ტიენდა|
+mercado|ბაზარი|🧺|მერკადო|
+supermercado|სუპერმარკეტი|🛒|სუპერმერკადო|
+¿Cuánto cuesta?|რა ღირს?|💶|კუანტო კუესტა|სალაროსთან უფრო ხშირად „¿Cuánto es?“ (რამდენი ვარ ვალში?)
+caro|ძვირი|💎|კარო|
+barato|იაფი|🏷️|ბარატო|
+dinero|ფული|💰|დინერო|
+tarjeta|ბარათი|💳|ტარხეტა|„¿Puedo pagar con tarjeta?“ ნიშნავს „ბარათით შეიძლება?“
+efectivo|ნაღდი ფული|💵|ეფექტიბო|
+precio|ფასი|🔖|პრეთიო|
+rebajas|ფასდაკლება|📉|რებახას|
+abierto|ღიაა|🟢|აბიერტო|
+cerrado|დაკეტილია|🔴|თერადო|ბევრი პატარა მაღაზია 14:00-დან 17:00-მდე იკეტება.
+talla|ზომა (ტანსაცმლის)|📐|ტაია|
+ropa|ტანსაცმელი|👕|როპა|
+zapatos|ფეხსაცმელი|👟|თაპატოს|
+bolsa|პარკი|🛍️|ბოლსა|„¿Quiere bolsa?“ ნიშნავს „პარკი გინდათ?“ ხშირად ფასიანია.
+regalo|საჩუქარი|🎁|რეგალო|
+recuerdo|სუვენირი|🗿|რეკუერდო|ასევე ნიშნავს „მოგონებას“.
+farmacia|აფთიაქი|💊|ფარმათია|აფთიაქს მწვანე ნათურიანი ჯვარი აქვს.
+solo estoy mirando|მხოლოდ ვათვალიერებ|👀|სოლო ესტოი მირანდო|
+me lo llevo|ამას ვყიდულობ|🙌|მე ლო იებო|სიტყვასიტყვით „ამას წავიღებ“.
+grande|დიდი|🐘|გრანდე|
+pequeño|პატარა|🐭|პეკენიო|`},
+{id:'num',name:'რიცხვები და დრო',words:`
+uno|ერთი (1)|1️⃣|უნო|
+dos|ორი (2)|2️⃣|დოს|
+tres|სამი (3)|3️⃣|ტრეს|
+cuatro|ოთხი (4)|4️⃣|კუატრო|
+cinco|ხუთი (5)|5️⃣|თინკო|
+seis|ექვსი (6)|6️⃣|სეის|
+siete|შვიდი (7)|7️⃣|სიეტე|
+ocho|რვა (8)|8️⃣|ოჩო|
+nueve|ცხრა (9)|9️⃣|ნუებე|
+diez|ათი (10)|🔟|დიეთ|
+once|თერთმეტი (11)|⚽|ონთე|
+doce|თორმეტი (12)|🕛|დოთე|
+quince|თხუთმეტი (15)|🔢|კინთე|
+veinte|ოცი (20)|💶|ბეინტე|
+treinta|ოცდაათი (30)|📆|ტრეინტა|
+cincuenta|ორმოცდაათი (50)|💵|თინკუენტა|
+cien|ასი (100)|💯|თიენ|
+mil|ათასი (1000)|🏔️|მილ|
+hoy|დღეს|📍|ოი|
+mañana|ხვალ|➡️|მანიანა|„por la mañana“ ნიშნავს „დილით“.
+ayer|გუშინ|⬅️|აიერ|
+ahora|ახლა|⏱️|აორა|„ahora mismo“ = ახლავე.
+¿Qué hora es?|რომელი საათია?|🕰️|კე ორა ეს|
+las dos y media|ორის ოცდაათი წუთი (2:30)|🕝|ლას დოს ი მედია|ყურადღება: ქართული „ორის ნახევარი“ 1:30-ია, ესპანური კი 2:30!`},
+{id:'live',name:'ცოცხალი ესპანური',words:`
+vale|კარგი, შევთანხმდით|👌|ბალე|ესპანეთის ყველაზე ხშირი სიტყვა, დღეში ასჯერ გაიგებ.
+¡Venga!|აბა, მოდი! / კარგი, წავედით!|🏃|ბენგა|„¡Venga, hasta luego!“ მოკლე, მეგობრული დამშვიდობებაა.
+claro|რა თქმა უნდა|💯|კლარო|
+¡Qué guay!|რა მაგარია!|🤩|კე გუაი|ესპანური სლენგი, ლათინურ ამერიკაში არ ამბობენ.
+no pasa nada|არა უშავს|😌|ნო პასა ნადა|ასე პასუხობენ ბოდიშზე.
+¡Ojo!|ფრთხილად!|👁️|ოხო|სიტყვასიტყვით „თვალი“, თან თითით ქვედა ქუთუთოს ჩამოწევენ.
+¿Qué pasa?|რა ხდება?|❓|კე პასა|მეგობრული მისალმებაც არის.
+un poco|ცოტა|🤏|უნ პოკო|„Hablo un poco de español“ ნიშნავს „ცოტა ვლაპარაკობ ესპანურად“.
+¡Qué rico!|რა გემრიელია!|😋|კე რიკო|
+¡Salud!|გაგვიმარჯოს! / იცოცხლე!|🥂|სალუდ|სადღეგრძელოც არის და დაცემინებაზე პასუხიც.
+de acuerdo|შევთანხმდით|🤝|დე აკუერდო|
+¡Qué bonito!|რა ლამაზია!|🌸|კე ბონიტო|
+genial|შესანიშნავი|⭐|ხენიალ|
+¿Me ayuda?|დამეხმარებით?|🆘|მე აიუდა|
+¡Socorro!|მიშველეთ!|🚨|სოკორო|ევროპაში გადაუდებელი ნომერია 112.
+no hay problema|პრობლემა არ არის|👍|ნო აი პრობლემა|
+pues|აბა... / ესე იგი...|💭|პუეს|ფიქრის დროს ამბობენ, როგორც ჩვენ „აბა...“
+oye|მისმინე / ერთი წამით|👂|ოიე|ყურადღების მისაქცევად: „Oye, perdona...“`}
+];
+
+const GAMES=[
+{id:'learn',name:'ახალი სიტყვები',hidden:true},
+{id:'flash',name:'ფლეშ ბარათები',d:'გადააბრუნე ბარათი და თავად შეაფასე, იცოდი თუ არა',c:'c0'},
+{id:'quiz',name:'ქვიზი',d:'4 პასუხიდან აირჩიე სწორი თარგმანი',c:'c1'},
+{id:'listen',name:'მოსმენა',d:'მოუსმინე ესპანურ სიტყვას და გამოიცანი',c:'c2'},
+{id:'match',name:'დაწყვილება',d:'სწრაფად შეაერთე 6 წყვილი',c:'c3',low:true},
+{id:'build',name:'ააწყვე სიტყვა',d:'აირეულ ასოებს სწორი რიგი მიეცი',c:'c4'},
+{id:'type',name:'დაწერე',d:'წაიკითხე ქართულად, დაწერე ესპანურად',c:'c5'},
+{id:'speed',name:'სწრაფი რაუნდი',d:'დროზე: სწორია თუ არა თარგმანი?',c:'c6'}
+];
+const ICONS={
+flash:'<rect x="8" y="14" width="34" height="42" rx="6" fill="#fff" opacity=".45" transform="rotate(-12 25 35)"/><rect x="22" y="10" width="34" height="44" rx="6" fill="#fff"/><text x="39" y="40" font-size="18" text-anchor="middle" fill="#1f4fb4" font-family="Fredoka">ñ</text>',
+quiz:'<path d="M8 12h48a6 6 0 0 1 6 6v24a6 6 0 0 1-6 6H26l-12 10v-10H8a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z" fill="#fff"/><text x="32" y="40" font-size="24" text-anchor="middle" fill="#e23d3d" font-family="Fredoka">¿?</text>',
+listen:'<path d="M8 24h12l14-12v40L20 40H8z" fill="#fff"/><path d="M42 22q8 10 0 20M48 14q16 18 0 36" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>',
+match:'<rect x="4" y="10" width="24" height="18" rx="5" fill="#fff"/><rect x="36" y="36" width="24" height="18" rx="5" fill="#fff"/><path d="M28 19q14 0 14 17" stroke="#ffc83d" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="4" y="36" width="24" height="18" rx="5" fill="#fff" opacity=".5"/><rect x="36" y="10" width="24" height="18" rx="5" fill="#fff" opacity=".5"/>',
+build:'<rect x="4" y="34" width="18" height="20" rx="4" fill="#fff"/><rect x="24" y="34" width="18" height="20" rx="4" fill="#ffc83d"/><rect x="44" y="34" width="18" height="20" rx="4" fill="#fff"/><rect x="24" y="8" width="18" height="20" rx="4" fill="#fff" transform="rotate(14 33 18)"/><g font-family="Fredoka" font-size="14" text-anchor="middle" fill="#7c3aed"><text x="13" y="49">s</text><text x="33" y="49" fill="#1c1a16">o</text><text x="53" y="49">l</text></g>',
+type:'<rect x="4" y="18" width="56" height="34" rx="6" fill="#fff"/><g fill="#334155"><rect x="10" y="24" width="8" height="7" rx="2"/><rect x="21" y="24" width="8" height="7" rx="2"/><rect x="32" y="24" width="8" height="7" rx="2"/><rect x="43" y="24" width="10" height="7" rx="2"/><rect x="10" y="34" width="8" height="7" rx="2"/><rect x="21" y="34" width="22" height="7" rx="2"/><rect x="46" y="34" width="7" height="7" rx="2"/><rect x="18" y="44" width="28" height="4" rx="2"/></g>',
+speed:'<circle cx="32" cy="36" r="22" fill="#fff"/><rect x="27" y="6" width="10" height="7" rx="2" fill="#fff"/><path d="M32 36V22" stroke="#db2777" stroke-width="5" stroke-linecap="round"/><path d="M32 36l9 6" stroke="#1c1a16" stroke-width="4" stroke-linecap="round"/>'
+};
+
+const INT=[60e3,10*60e3,864e5,3*864e5,7*864e5,21*864e5];
+const KEY='es-games-v1';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[¿?¡!.,]/g,'').replace(/\s+/g,' ').trim();
+const plain=s=>s.toLowerCase().replace(/[¿?¡!.,]/g,'').replace(/\s+/g,' ').trim();
+
+let S={v:1,w:{},xp:0,streak:{last:'',n:0},best:{},topic:'all',custom:[],slow:false,auto:true,updated:0,set:{nw:5,n:10,speed:60,audio:true,preview:true,build:true,type:true}};
+let ALL=[];
+const buildAll=()=>{
+ ALL=[];
+ for(const t of TOPICS)for(const ln of t.words.trim().split('\n')){const [es,ka,pic,pr,tip]=ln.split('|');ALL.push({es,ka,pic,pr,tip:tip||'',t:t.id})}
+ for(const [es,ka] of S.custom)ALL.push({es,ka,pic:'⭐',pr:'',tip:'',t:'mine'});
+};
+const st=w=>S.w[w.es]||{b:0,due:0,s:0,c:0};
+const pool=()=>{const p=S.topic==='all'?ALL:ALL.filter(w=>w.t===S.topic);return p.length>=4?p:ALL};
+const weight=w=>{const s=st(w),now=Date.now();return 1+(5-s.b)*1.5+(s.s&&s.due<=now?4:0)+(s.s===0?1.5:0)};
+function pick(n,list=pool()){const out=[],src=list.slice();while(out.length<n&&src.length){let tot=src.reduce((a,w)=>a+weight(w),0),r=Math.random()*tot,i=0;for(;i<src.length-1;i++){r-=weight(src[i]);if(r<=0)break}out.push(src.splice(i,1)[0])}return out}
+function others(w,n,field){const same=shuf(pool().filter(x=>x[field]!==w[field]));const rest=shuf(ALL.filter(x=>x[field]!==w[field]&&!same.includes(x)));const seen=new Set([w[field]]),out=[];for(const x of same.concat(rest)){if(!seen.has(x[field])){seen.add(x[field]);out.push(x)}if(out.length===n)break}return out}
+
+/* ---- persistence ---- */
+function saveLocal(){S.updated=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&r.v===1)S=Object.assign(S,r,{set:Object.assign({},S.set,r.set)})}catch(e){}
+
+/* ---- speech ---- */
+let voice=null;
+const pickVoice=()=>{const v=speechSynthesis.getVoices();voice=v.find(x=>x.lang==='es-ES')||v.find(x=>/^es/i.test(x.lang))||null};
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function speak(text){
+ const t=text.replace(/\.\.\./g,'');
+ if(!('speechSynthesis' in window))return;
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=voice?.lang||'es-ES';if(voice)u.voice=voice;u.rate=S.slow?.7:.95;speechSynthesis.speak(u);
+}
+const sayBtn=es=>`<button class="say" data-say="${esc(es)}" aria-label="მოისმინე">▶ მოისმინე</button>`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.stopPropagation();speak(b.dataset.say)}});
+
+/* ---- scoring ---- */
+let sess=null;
+/* FSRS scheduler (ts-fsrs, MIT). Falls back to simple levels if the library can't load. */
+let sch=null;
+(async()=>{try{if(window.FSRS)sch=await FSRS.DefaultScheduler({version:'FSRS-6',enableFuzz:true,enableShortTerm:true,learningSteps:['1m','10m'],relearningSteps:['10m'],desiredRetention:0.9,maximumInterval:365})}catch(e){sch=null}})();
+const revive=c=>{const o=Object.assign({},c);o.dueAt=new Date(o.dueAt);o.lastReviewAt=o.lastReviewAt?new Date(o.lastReviewAt):null;return o};
+const lvl=c=>c.lastGrade===1?0:c.stability<1?1:c.stability<4?2:c.stability<12?3:c.stability<40?4:5;
+function review(s,grade){
+ let card=s.f?revive(s.f):sch.newCard();
+ /* first FSRS review of a word learned before the switch: honour its old level */
+ if(!s.f&&s.b>=3&&grade>=3)grade=4;
+ const res=sch.review({card,grade});const c=JSON.parse(JSON.stringify(res.card));c.lastGrade=grade;
+ s.f=c;s.b=lvl(c);s.due=new Date(res.card.dueAt).getTime();
+}
+function mark(w,ok,hard,grade){
+ const s=Object.assign({b:0,due:0,s:0,c:0},S.w[w.es]);s.s++;if(ok)s.c++;
+ const g0=grade??(!ok?1:hard?2:3);
+ let done=false;if(sch){try{review(s,g0);done=true}catch(e){}}
+ if(!done){if(ok){s.b=hard?Math.max(1,s.b):Math.min(5,s.b+(g0===4?2:1))}else s.b=0;s.due=Date.now()+INT[s.b]}
+ S.w[w.es]=s;
+ const t=today();if(S.streak.last!==t){const y=new Date();y.setDate(y.getDate()-1);const ys=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');S.streak.n=S.streak.last===ys?S.streak.n+1:1;S.streak.last=t}
+ const g=ok?10:2;S.xp+=g;if(sess){sess.xp+=g;if(!ok&&!sess.miss.includes(w))sess.miss.push(w)}
+ saveLocal();
+}
+function nextIn(w,g){
+ if(!sch)return '';try{const s=S.w[w.es]||{};const card=s.f?revive(s.f):sch.newCard();let gg=g;if(!s.f&&s.b>=3&&g>=3)gg=4;
+  const ms=new Date(sch.review({card,grade:gg}).card.dueAt).getTime()-Date.now();
+  const m=Math.round(ms/6e4);return m<60?Math.max(1,m)+' წთ':m<1440?Math.round(m/60)+' სთ':Math.round(m/1440)+' დღე'}catch(e){return ''}}
+function tipHtml(w){return `<div class="tip">${w.pr?`<b>გამოთქმა:</b> ${esc(w.pr)}`:''}${w.tip?`${w.pr?'<br>':''}<b>როგორ ამბობენ:</b> ${esc(w.tip)}`:''}</div>`}
+const hasTip=w=>w.pr||w.tip;
+
+/* ---- home ---- */
+function renderHome(){
+ const now=Date.now(),known=ALL.filter(w=>st(w).b>=3).length,due=ALL.filter(w=>{const s=st(w);return s.s&&s.due<=now}).length;
+ const streak=S.streak.last===today()||(()=>{const y=new Date();y.setDate(y.getDate()-1);return S.streak.last===y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0')})()?S.streak.n:0;
+ $('#stats').innerHTML=[[S.xp,'ქულა (XP)'],[streak,'დღე ზედიზედ'],[known+' / '+ALL.length,'ნასწავლი სიტყვა'],[due,'გასამეორებელი']].map(([b,s])=>`<div class="stat"><b>${esc(b)}</b><span>${s}</span></div>`).join('');renderWeek(streak);
+ const tps=[{id:'all',name:'ყველა თემა'},...TOPICS,...(S.custom.length?[{id:'mine',name:'ჩემი სიტყვები'}]:[])];
+ $('#topics').innerHTML=tps.map(t=>`<button class="chip" data-topic="${t.id}" aria-pressed="${S.topic===t.id}">${esc(t.name)}</button>`).join('');
+ $('#gameGrid').innerHTML=GAMES.filter(g=>!g.hidden&&S.set[g.id]!==false&&!(g.id==='listen'&&!S.set.audio)).map(g=>{const b=S.best[g.id];return `<button class="game ${g.c}" data-game="${g.id}"><svg viewBox="0 0 64 64" aria-hidden="true">${ICONS[g.id]}</svg><b>${g.name}</b><span>${g.d}</span><em>${b==null?'ჯერ არ გითამაშია':'რეკორდი: '+b+(g.low?' წმ':'')}</em></button>`}).join('');
+ const tl=[...TOPICS,...(S.custom.length?[{id:'mine',name:'ჩემი სიტყვები'}]:[])];
+ $('#topicBars').innerHTML=tl.map(t=>{const ws=ALL.filter(w=>w.t===t.id),sc=ws.reduce((a,w)=>a+st(w).b,0),p=ws.length?Math.round(sc/(ws.length*5)*100):0;return `<div class="tb"><div><span>${esc(t.name)}</span><span>${p}%</span></div><div class="t"><i style="width:${p}%"></i></div></div>`}).join('');
+ const cnt=[0,0,0,0,0,0];ALL.forEach(w=>cnt[st(w).b]++);const mx=Math.max(...cnt,1);
+ $('#boxes').innerHTML=cnt.map(c=>`<div style="height:${Math.max(3,c/mx*100)}%"><span>${c}</span></div>`).join('');
+ $('#mineNote').textContent=S.custom.length?'შენ დაამატე '+S.custom.length+' სიტყვა. ისინი თამაშებში „ჩემი სიტყვების“ თემით გამოჩნდება.':'დამატებული სიტყვები ყველა თამაშში გამოჩნდება.';
+ renderDict();renderPath();renderSet();renderLearn();
+}
+function lastDays(){const out=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);out.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))}return out}
+function renderWeek(streak){const n=Math.min(7,streak);$('#week').innerHTML=Array.from({length:7},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')+`<b>&nbsp;${streak>=7?'კვირა სრულდება! სერია: '+streak+' დღე':'დღე '+Math.max(streak,0)+' 7-დან'}</b>`}
+function renderPath(){
+ const xs=[8,40,66,40];const tl=[...TOPICS,...(S.custom.length?[{id:'mine',name:'ჩემი სიტყვები'}]:[])];
+ $('#pathList').innerHTML=tl.map((t,i)=>{const ws=ALL.filter(w=>w.t===t.id),p=ws.length?Math.round(ws.reduce((a,w)=>a+st(w).b,0)/(ws.length*5)*100):0,x=xs[i%4],nx=xs[(i+1)%4];
+  return `<div class="pr"><div class="n" style="padding-left:${x}%"><button class="node ${S.topic===t.id?'cur':''}" data-path="${t.id}"><span class="ring" style="--p:${p}"><span>${esc(ws[0]?.pic||'⭐')}</span>${p>=80?'<span class="ck">✓</span>':''}</span><span><b>${esc(t.name)}</b><small>${ws.length} სიტყვა · ${p}%</small></span></button></div>${i<tl.length-1?`<svg class="conn" viewBox="0 0 100 46" preserveAspectRatio="none" aria-hidden="true"><path d="M${x+5} 0 C${x+5} 30 ${nx+5} 16 ${nx+5} 46"/></svg>`:''}</div>`}).join('');
+}
+const newOf=()=>{const p=S.topic==='all'?ALL:ALL.filter(w=>w.t===S.topic);return p.filter(w=>st(w).s===0)};
+function renderLearn(){
+ const nw=newOf(),now=Date.now(),due=ALL.filter(w=>{const s=st(w);return s.s&&s.due<=now}).length;
+ const tn=S.topic==='all'?'ყველა თემა':(TOPICS.find(t=>t.id===S.topic)?.name||'ჩემი სიტყვები');
+ const k=Math.min(S.set.nw||5,nw.length),next=nw.slice(0,k);
+ let nxt='';if(!nw.length){const t=TOPICS.find(t=>ALL.some(w=>w.t===t.id&&st(w).s===0));if(t)nxt=`<button class="go" data-next="${t.id}">შემდეგი თემა: ${esc(t.name)} →</button>`}
+ $('#lc').innerHTML=`<div><h2>ისწავლე ახალი სიტყვები</h2><p>${esc(tn)} · ${nw.length?'დარჩა '+nw.length+' ახალი სიტყვა':'ამ თემაში ყველა სიტყვა უკვე ნანახია'}. ჯერ გაეცნობი სიტყვებს სურათით და გამოთქმით, მერე მოკლე ტესტებით დაიმახსოვრებ.</p>
+ <div class="btns">${nw.length?`<button class="go" id="goLearn">დაიწყე: ${k} სიტყვა</button>`:nxt}${due?`<button class="rv2" id="goRev">გაიმეორე ${due} სიტყვა</button>`:''}</div></div>
+ <div class="nw">${next.map(w=>`<div><i>${esc(w.pic)}</i><b>${esc(w.es)}</b><small>${esc(w.ka)}</small></div>`).join('')}</div>`;
+ $('#goLearn')&&($('#goLearn').onclick=()=>start('learn'));
+ $('#goRev')&&($('#goRev').onclick=()=>start('flash'));
+ const nb=$('#lc [data-next]');nb&&(nb.onclick=()=>{S.topic=nb.dataset.next;saveLocal();renderHome()});
+}
+function renderSet(){
+ const opts={nw:[3,5,7,10],n:[5,10,15,25],speed:[30,60,90,120]};
+ document.querySelectorAll('[data-set]').forEach(el=>{const k=el.dataset.set;el.innerHTML=opts[k].map(v=>`<button type="button" data-v="${v}" aria-pressed="${S.set[k]===v}">${v}</button>`).join('')});
+ document.querySelectorAll('[data-tg]').forEach(el=>el.checked=S.set[el.dataset.tg]!==false);
+}
+$('#setBox').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;S.set[b.parentElement.dataset.set]=+b.dataset.v;saveLocal();renderHome()});
+$('#setBox').addEventListener('change',e=>{const t=e.target.dataset.tg;if(!t)return;S.set[t]=e.target.checked;saveLocal();renderHome()});
+$('#pathList').addEventListener('click',e=>{const b=e.target.closest('[data-path]');if(!b)return;S.topic=b.dataset.path;saveLocal();renderHome();start('flash')});
+const YT=[['მისალმება','saludos en español conversación real'],['კაფე და ბარი','pedir en un bar en España español fácil'],['სასტუმრო','check in hotel en español diálogo'],['ტრანსპორტი','cómo preguntar direcciones en español'],['საყიდლები','comprar en el mercado español fácil'],['ესპანური სლენგი','palabras que usan los españoles vale tío guay']];
+$('#ytLinks').innerHTML=YT.map(([k,q])=>`<a class="chip" href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}" target="_blank" rel="noopener">${k} ↗</a>`).join('');
+function renderDict(){
+ const q=norm($('#dictQ').value||'');const col=['#c9c2b0','#e23d3d','#f59e0b','#eab308','#3b82f6','#16a34a'];
+ const list=(S.topic==='all'?ALL:ALL.filter(w=>w.t===S.topic)).filter(w=>!q||norm(w.es).includes(q)||w.ka.toLowerCase().includes(q));
+ $('#dgrid').innerHTML=list.map(w=>`<div class="dw"><span class="p">${esc(w.pic)}</span><span class="es"><i class="lv" style="background:${col[st(w).b]}" title="დონე ${st(w).b}"></i>${esc(w.es)}</span><button class="say" data-say="${esc(w.es)}" aria-label="მოისმინე ${esc(w.es)}">▶</button><span class="k">${esc(w.ka)}${w.pr?' · '+esc(w.pr):''}</span>${w.tip?`<div class="tip">${esc(w.tip)}</div>`:''}</div>`).join('')||'<p>ვერაფერი მოიძებნა.</p>';
+}
+$('#dictQ').addEventListener('input',renderDict);
+$('#topics').addEventListener('click',e=>{const b=e.target.closest('[data-topic]');if(!b)return;S.topic=b.dataset.topic;saveLocal();renderHome()});
+$('#gameGrid').addEventListener('click',e=>{const b=e.target.closest('[data-game]');if(b)start(b.dataset.game)});
+$('#back').addEventListener('click',home);
+$('#slow').addEventListener('change',e=>{S.slow=e.target.checked;saveLocal()});
+$('#auto').addEventListener('change',e=>{S.auto=e.target.checked;saveLocal()});
+$('#addForm').addEventListener('submit',e=>{e.preventDefault();const es=$('#addEs').value.trim(),ka=$('#addKa').value.trim();if(!es||!ka)return;if(ALL.some(w=>w.es===es)){$('#mineNote').textContent='„'+es+'“ უკვე არის ლექსიკონში.';return}S.custom.push([es,ka]);$('#addEs').value='';$('#addKa').value='';buildAll();saveLocal();renderHome()});
+
+/* ---- game frame ---- */
+const B=()=>$('#gBody');
+let timers=[];
+const later=(f,ms)=>timers.push(setTimeout(f,ms));
+function clearT(){timers.forEach(clearTimeout);timers.forEach(clearInterval);timers=[]}
+function home(){clearT();document.body.classList.remove('playing');sess=null;renderHome();$('#games').scrollIntoView({block:'start'})}
+function start(id){clearT();const g=GAMES.find(x=>x.id===id);sess={id,xp:0,score:0,miss:[],n:0,total:0};document.body.classList.add('playing');$('#gName').textContent=g.name;score();G[id]();$('#stage').scrollIntoView({block:'start'})}
+function score(t){$('#gScore').textContent=t??('ქულა: '+sess.score+' · +'+sess.xp+' XP')}
+const progress=()=>`<div class="prog"><i style="width:${sess.n/sess.total*100}%"></i></div>`;
+function finish(result,label){
+ clearT();const g=GAMES.find(x=>x.id===sess.id);const prev=S.best[g.id];let rec=false;
+ if(result!=null&&(prev==null||(g.low?result<prev:result>prev))){S.best[g.id]=result;rec=true;saveLocal()}
+ B().innerHTML=`<div class="board end"><div class="big">${esc(result??sess.score)}${g.low?' წმ':''}</div><p>${label}${rec?' · ახალი რეკორდი!':''}<br>+${sess.xp} XP</p>${sess.miss.length?`<p class="sub">ამ სიტყვებს უფრო ხშირად შეგახსენებ:</p><ul class="miss">${sess.miss.map(w=>`<li><span class="pic" style="font-size:28px">${esc(w.pic)}</span><span><b class="es">${esc(w.es)}</b> · ${esc(w.ka)}</span><button class="say" data-say="${esc(w.es)}" aria-label="მოისმინე">▶</button></li>`).join('')}</ul>`:'<p>შეცდომის გარეშე!</p>'}<div class="row"><button class="pri" id="again">ისევ ვითამაშოთ</button><button id="toHome">სხვა თამაში</button></div></div>`;
+ $('#again').onclick=()=>start(g.id);$('#toHome').onclick=home;
+}
+const G={};
+/* Learn new words: meet each word, then test it three ways */
+G.learn=()=>{
+ const ws=newOf().slice(0,S.set.nw||5);if(!ws.length)return home();
+ const steps=[];ws.forEach(w=>steps.push({k:'intro',w}));
+ shuf(ws).forEach(w=>steps.push({k:'toKa',w}));
+ shuf(ws).forEach(w=>steps.push({k:'toEs',w}));
+ if(S.set.audio!==false)shuf(ws).forEach(w=>steps.push({k:'ear',w}));
+ if(S.set.type!==false)shuf(ws).forEach(w=>steps.push({k:'type',w}));
+ sess.total=steps.length;const redo=new Set();
+ const next=()=>{
+  if(sess.n>=steps.length)return finish(ws.length,'ახალი სიტყვა ისწავლე');
+  sess.total=steps.length;const {k,w}=steps[sess.n];
+  const go=()=>{sess.n++;next()};
+  const fail=()=>{if(!redo.has(w.es+k)){redo.add(w.es+k);steps.push({k,w})}};
+  if(k==='intro'){shown.add(w.es);
+   B().innerHTML=progress()+`<div class="board"><p class="pill" style="display:inline-block">ახალი სიტყვა ${ws.indexOf(w)+1} / ${ws.length}</p><div class="pic">${esc(w.pic)}</div><div class="word es">${esc(w.es)}</div><div class="word" style="font-size:26px">${esc(w.ka)}</div>${sayBtn(w.es)}${hasTip(w)?tipHtml(w):''}<div class="row"><button class="pri" id="gotit">დავიმახსოვრე →</button></div></div>`;
+   speak(w.es);$('#gotit').focus();$('#gotit').onclick=go;return}
+  if(k==='type'){
+   B().innerHTML=progress()+`<div class="board"><div class="pic">${esc(w.pic)}</div><div class="word" style="font-size:30px">${esc(w.ka)}</div><form id="tf"><input id="typeIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="დაწერე ესპანურად"><div class="keys">${['á','é','í','ó','ú','ñ','¿','¡'].map(c=>`<button type="button" data-k="${c}">${c}</button>`).join('')}</div><div class="row"><button class="pri">შემოწმება</button><button type="button" id="skip">არ ვიცი</button></div></form><div id="tfb"></div></div>`;
+   const inp=$('#typeIn');inp.focus();
+   B().querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const p=inp.selectionStart??inp.value.length;inp.value=inp.value.slice(0,p)+b.dataset.k+inp.value.slice(inp.selectionEnd??p);inp.focus();inp.setSelectionRange(p+1,p+1)});
+   const done=(ok,msg)=>{mark(w,ok);if(!ok)fail();score();speak(w.es);$('#tf').querySelectorAll('button,input').forEach(x=>x.disabled=true);$('#tfb').innerHTML=`<p class="fb ${ok?'good':'bad'}">${msg}</p><div class="row"><button class="pri" id="nx">შემდეგი →</button></div>`;$('#nx').focus();$('#nx').onclick=go};
+   $('#tf').onsubmit=e=>{e.preventDefault();if(!inp.value.trim())return;const ok=norm(inp.value)===norm(w.es);done(ok,ok?(plain(inp.value)===plain(w.es)?'¡Correcto! ':'სწორია, აქცენტით: ')+'<span class="es">'+esc(w.es)+'</span>':'სწორი პასუხი: <span class="es">'+esc(w.es)+'</span>')};
+   $('#skip').onclick=()=>done(false,'სწორი პასუხი: <span class="es">'+esc(w.es)+'</span>');return}
+  const f=k==='toEs'?'es':'ka';const set=ws.length>=4?shuf(ws.filter(x=>x!==w)).slice(0,3):others(w,3,f);
+  const opts=shuf([w,...(set.length<3?set.concat(others(w,3-set.length,f).filter(x=>!set.includes(x))):set)]);
+  B().innerHTML=progress()+`<div class="board">`+(k==='ear'?`<div class="pic">🎧</div><div class="row"><button class="pri" id="rep">▶ ისევ მოსმენა</button></div><p class="sub">რას ნიშნავს?</p>`:`<div class="pic">${esc(w.pic)}</div><div class="word ${k==='toKa'?'es':''}">${esc(k==='toKa'?w.es:w.ka)}</div>`)+`<div class="ans">${opts.map((o,i)=>`<button data-i="${i}" class="${f==='es'?'es':''}">${esc(o[f])}</button>`).join('')}</div><div id="after"></div></div>`;
+  if(k!=='toEs')speak(w.es);if(k==='ear')$('#rep').onclick=()=>speak(w.es);
+  B().querySelectorAll('.ans button').forEach(b=>b.onclick=()=>{const ok=opts[+b.dataset.i]===w;B().querySelectorAll('.ans button').forEach(x=>{x.disabled=true;if(opts[+x.dataset.i]===w)x.classList.add('ok')});if(!ok){b.classList.add('no');fail()}mark(w,ok);score();if(k==='toEs')speak(w.es);
+   if(ok)later(go,700);else{$('#after').innerHTML=`<p class="fb bad">სწორია: <span class="es">${esc(w.pic)} ${esc(w.es)}</span> = ${esc(w.ka)}</p><div class="row"><button class="pri" id="nx">შემდეგი →</button></div>`;$('#nx').focus();$('#nx').onclick=go}});
+ };
+ next();
+};
+let shown=new Set();
+const needPreview=w=>S.set.preview&&st(w).s===0&&!shown.has(w.es);
+function preview(w,cont){shown.add(w.es);
+ B().innerHTML=progress()+`<div class="board"><p class="pill" style="display:inline-block">ახალი სიტყვა</p><div class="pic">${esc(w.pic)}</div><div class="word es">${esc(w.es)}</div><div class="word" style="font-size:26px">${esc(w.ka)}</div>${sayBtn(w.es)}${hasTip(w)?tipHtml(w):''}<div class="row"><button class="pri" id="gotit">გავიგე, შემამოწმე →</button></div></div>`;
+ speak(w.es);$('#gotit').focus();$('#gotit').onclick=cont}
+
+/* Flashcards */
+G.flash=()=>{
+ const now=Date.now();const dueW=shuf(pool().filter(w=>{const s=st(w);return s.s&&s.due<=now}));
+ const N=S.set.n;const deck=dueW.slice(0,N);deck.push(...pick(N-deck.length,pool().filter(w=>!deck.includes(w))));
+ sess.total=deck.length;let dir='es';
+ const show=()=>{
+  if(sess.n>=deck.length)return finish(sess.score,'ბარათი ვიცოდი '+deck.length+'-დან');
+  const w=deck[sess.n];let open=false;
+  const draw=()=>{
+   B().innerHTML=progress()+`<div class="board flip" id="card" tabindex="0" role="button" aria-label="გადააბრუნე"><div class="pic">${esc(w.pic)}</div>`+
+   (dir==='es'?`<div class="word es">${esc(w.es)}</div>${open?`<div class="word" style="font-size:26px">${esc(w.ka)}</div>`:''}`:`<div class="word">${esc(w.ka)}</div>${open?`<div class="word es" style="color:var(--blue)">${esc(w.es)}</div>`:''}`)+
+   `<div class="row" style="margin-top:6px">${dir==='es'||open?sayBtn(w.es):''}</div>`+
+   (open?(hasTip(w)?tipHtml(w):'')+`<div class="row">${[[1,'dan','არ ვიცოდი'],[2,'','ძლივს'],[3,'okb','ვიცოდი'],[4,'pri','ადვილი']].map(([g,c,t])=>`<button class="${c}" data-r="${g}">${t}<small style="display:block;font-size:13px;opacity:.85">${nextIn(w,g)}</small></button>`).join('')}</div>`:`<p class="sub">დააჭირე ბარათს, რომ გადააბრუნო</p>`)+
+   `</div><div class="row"><button id="dirB">${dir==='es'?'მიმართულება: ესპანური → ქართული':'მიმართულება: ქართული → ესპანური'}</button></div>`;
+   $('#card').onclick=e=>{if(e.target.closest('button'))return;if(!open){open=true;if(S.auto)speak(w.es);draw()}};
+   $('#card').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&!open){e.preventDefault();open=true;if(S.auto)speak(w.es);draw()}};
+   $('#dirB').onclick=()=>{dir=dir==='es'?'ka':'es';open=false;draw()};
+   B().querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const r=+b.dataset.r;mark(w,r>1,r===2,r);if(r>=3)sess.score++;sess.n++;score();show()});
+  };
+  if(dir==='es'&&S.auto)speak(w.es);draw();
+ };
+ show();
+};
+
+/* Quiz & listening share a core */
+function choiceGame(mode){
+ const qs=pick(S.set.n);sess.total=qs.length;
+ const next=()=>{
+  if(sess.n>=qs.length)return finish(sess.score,'სწორი პასუხი '+qs.length+'-დან');
+  const w=qs[sess.n];if(needPreview(w))return preview(w,next);const toKa=mode==='listen'||Math.random()<.6;const f=toKa?'ka':'es';
+  const opts=shuf([w,...others(w,3,f)]);
+  B().innerHTML=progress()+`<div class="board">`+(mode==='listen'?`<div class="pic">🎧</div><div class="row"><button class="pri" id="replay">▶ ისევ მოსმენა</button><button id="slowR">ნელა</button></div><p class="sub">რას ნიშნავს ეს სიტყვა?</p>`:`<div class="pic">${esc(w.pic)}</div><div class="word ${toKa?'es':''}">${esc(toKa?w.es:w.ka)}</div>${toKa?sayBtn(w.es):''}`)+
+  `<div class="ans">${opts.map((o,i)=>`<button data-i="${i}" class="${f==='es'?'es':''}">${esc(o[f])}</button>`).join('')}</div><div class="row"><button id="idk">არ ვიცი</button></div><div id="after"></div></div>`;
+  if(mode==='listen'){speak(w.es);$('#replay').onclick=()=>speak(w.es);$('#slowR').onclick=()=>{const s=S.slow;S.slow=true;speak(w.es);S.slow=s}}
+  else if(toKa&&S.auto)speak(w.es);
+  $('#idk').onclick=()=>{$('#idk').remove();pickAns(null)};
+  B().querySelectorAll('.ans button').forEach(b=>b.onclick=()=>pickAns(b));
+  function pickAns(b){$('#idk')?.remove();
+   const o=b?opts[+b.dataset.i]:null,ok=o===w;B().querySelectorAll('.ans button').forEach(x=>{x.disabled=true;if(opts[+x.dataset.i]===w)x.classList.add('ok')});
+   if(!ok)b?.classList.add('no');else sess.score++;mark(w,ok);score();if(!toKa||mode==='listen')speak(w.es);
+   $('#after').innerHTML=`<p class="fb ${ok?'good':'bad'}">${ok?'¡Muy bien! სწორია':'არა, სწორია:'} <span class="es">${esc(w.pic)} ${esc(w.es)}</span> = ${esc(w.ka)}</p>`+(hasTip(w)?tipHtml(w):'')+`<div class="row"><button class="pri" id="nx">შემდეგი →</button></div>`;
+   $('#nx').focus();$('#nx').onclick=()=>{sess.n++;next()};
+  }
+ };
+ next();
+}
+G.quiz=()=>choiceGame('quiz');
+G.listen=()=>{if(!('speechSynthesis' in window)){B().innerHTML='<div class="board"><p>ამ ბრაუზერს ხმის ამოთქმა არ შეუძლია. სცადე Chrome ან Safari.</p></div>';return}choiceGame('listen')};
+
+/* Matching */
+G.match=()=>{
+ const ws=pick(6);let left=shuf(ws),right=shuf(ws),sel=null,done=0,mist=0;const t0=Date.now();
+ B().innerHTML=`<div class="board"><p class="sub">დააჭირე ესპანურ სიტყვას, მერე მის თარგმანს</p><div class="tiles" id="tl"></div><p class="fb" id="mfb"></p></div>`;
+ const tl=$('#tl');const rows=[];for(let i=0;i<6;i++){rows.push({w:left[i],s:'es'},{w:right[i],s:'ka'})}
+ tl.innerHTML=rows.map((r,i)=>`<button data-i="${i}" class="${r.s==='es'?'es':''}">${r.s==='es'?esc(r.w.es):esc(r.w.pic+' '+r.w.ka)}</button>`).join('');
+ const iv=setInterval(()=>score('⏱ '+Math.round((Date.now()-t0)/1000)+' წმ'),500);timers.push(iv);
+ tl.onclick=e=>{const b=e.target.closest('button');if(!b||b.classList.contains('gone'))return;const r=rows[+b.dataset.i];
+  if(!sel||sel.r.s===r.s){tl.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel={b,r};if(r.s==='es')speak(r.w.es);return}
+  if(sel.r.w===r.w){[sel.b,b].forEach(x=>{x.classList.remove('sel');x.classList.add('ok')});const a=sel.b;later(()=>{a.classList.add('gone');b.classList.add('gone')},350);if(!sess.miss.includes(r.w))mark(r.w,true);sess.score++;done++;if(r.s==='ka')speak(r.w.es);
+   if(done===6){const sec=Math.round((Date.now()-t0)/1000);later(()=>finish(sec,'წამში შეაერთე 6 წყვილი'+(mist?', '+mist+' შეცდომით':'')),500)}}
+  else{mist++;mark(sel.r.w,false);const a=sel.b;[a,b].forEach(x=>x.classList.add('bad'));later(()=>[a,b].forEach(x=>x.classList.remove('bad','sel')),500);$('#mfb').textContent='არ ემთხვევა, სცადე ისევ'}
+  sel=null};
+};
+
+/* Build the word */
+G.build=()=>{
+ let cand=pool().filter(w=>{const p=plain(w.es);return /^[a-záéíóúñü ]+$/.test(p)&&p.replace(/ /g,'').length>=3&&p.length<=14});
+ if(cand.length<8)cand=ALL.filter(w=>{const p=plain(w.es);return /^[a-záéíóúñü ]+$/.test(p)&&p.length<=14});
+ const qs=pick(Math.min(S.set.n,cand.length),cand);sess.total=qs.length;
+ const next=()=>{
+  if(sess.n>=qs.length)return finish(sess.score,'სიტყვა ააწყვე '+qs.length+'-დან');
+  const w=qs[sess.n];if(needPreview(w))return preview(w,next);const target=plain(w.es);const chars=[...target].map((c,i)=>({c,i})).filter(x=>x.c!==' ');
+  let letters=shuf(chars);while(letters.length>2&&letters.map(x=>x.c).join('')===chars.map(x=>x.c).join(''))letters=shuf(chars);
+  let filled=[],used=new Set(),hint=false,erred=false;
+  const draw=()=>{
+   let k=0;const slots=[...target].map(c=>c===' '?'<span class="sp"></span>':(()=>{const f=filled[k];const h=`<button data-s="${k}" class="${f?'f':''}">${f?esc(f.c):'&nbsp;'}</button>`;k++;return h})()).join('');
+   B().innerHTML=progress()+`<div class="board"><div class="pic">${esc(w.pic)}</div><div class="word" style="font-size:28px">${esc(w.ka)}</div><div class="slots">${slots}</div><div class="letters">${letters.map((x,j)=>`<button data-l="${j}" ${used.has(j)?'disabled':''}>${esc(x.c)}</button>`).join('')}</div><div class="row"><button id="hint">მინიშნება</button><button id="clr">გასუფთავება</button></div><p class="fb" id="bfb"></p></div>`;
+   B().querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const j=+b.dataset.l;used.add(j);filled.push({c:letters[j].c,j});check()});
+   B().querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const s=+b.dataset.s;if(s>=filled.length)return;filled.splice(s).forEach(f=>used.delete(f.j));draw()});
+   $('#hint').onclick=()=>{hint=true;let k=0;while(k<filled.length&&filled[k].c===chars[k].c)k++;filled.splice(k).forEach(f=>used.delete(f.j));const t=chars[k];if(!t)return;const j=letters.findIndex((x,q)=>x.c===t.c&&!used.has(q));used.add(j);filled.push({c:letters[j].c,j});check()};
+   $('#clr').onclick=()=>{filled=[];used.clear();draw()};
+  };
+  const check=()=>{
+   if(filled.length<chars.length)return draw();
+   const ok=filled.map(f=>f.c).join('')===chars.map(x=>x.c).join('');
+   if(ok){mark(w,!erred,hint);if(!hint&&!erred)sess.score++;score();speak(w.es);draw();$('#bfb').className='fb good';$('#bfb').textContent='¡Perfecto! '+w.es;B().querySelectorAll('.letters button,#hint,#clr').forEach(b=>b.disabled=true);later(()=>{sess.n++;next()},1400)}
+   else{erred=true;draw();$('#bfb').className='fb bad';$('#bfb').textContent='არასწორი რიგია. დააჭირე ასოს ზემოთ, რომ წაშალო.'}
+  };
+  draw();
+ };
+ next();
+};
+
+/* Typing */
+G.type=()=>{
+ const qs=pick(S.set.n);sess.total=qs.length;
+ const next=()=>{
+  if(sess.n>=qs.length)return finish(sess.score,'სწორად დაწერე '+qs.length+'-დან');
+  const w=qs[sess.n];if(needPreview(w))return preview(w,next);let tries=0;
+  B().innerHTML=progress()+`<div class="board"><div class="pic">${esc(w.pic)}</div><div class="word" style="font-size:30px">${esc(w.ka)}</div><form id="tf"><input id="typeIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="დაწერე ესპანურად"><div class="keys">${['á','é','í','ó','ú','ñ','¿','¡'].map(k=>`<button type="button" data-k="${k}">${k}</button>`).join('')}</div><div class="row"><button class="pri">შემოწმება</button><button type="button" id="skip">არ ვიცი</button></div></form><div id="tfb"></div></div>`;
+  const inp=$('#typeIn');inp.focus();
+  B().querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const p=inp.selectionStart??inp.value.length;inp.value=inp.value.slice(0,p)+b.dataset.k+inp.value.slice(inp.selectionEnd??p);inp.focus();inp.setSelectionRange(p+1,p+1)});
+  const reveal=(ok,msg)=>{mark(w,ok);if(ok)sess.score++;score();speak(w.es);$('#tf').querySelectorAll('button,input').forEach(x=>x.disabled=true);
+   $('#tfb').innerHTML=`<p class="fb ${ok?'good':'bad'}">${msg}</p>`+(hasTip(w)?tipHtml(w):'')+`<div class="row"><button class="pri" id="nx">შემდეგი →</button></div>`;$('#nx').focus();$('#nx').onclick=()=>{sess.n++;next()}};
+  $('#tf').onsubmit=e=>{e.preventDefault();const v=inp.value;if(!v.trim())return;
+   if(plain(v)===plain(w.es))return reveal(true,'¡Correcto! '+esc(w.es));
+   if(norm(v)===norm(w.es))return reveal(true,'სწორია! ოღონდ აქცენტებით იწერება: <span class="es">'+esc(w.es)+'</span>');
+   tries++;if(tries<2){$('#tfb').innerHTML=`<p class="fb bad">თითქმის... პირველი ასოა „${esc(plain(w.es)[0])}“, სცადე კიდევ ერთხელ</p>`;inp.select();return}
+   reveal(false,'სწორი პასუხი: <span class="es">'+esc(w.es)+'</span>')};
+  $('#skip').onclick=()=>reveal(false,'სწორი პასუხი: <span class="es">'+esc(w.es)+'</span>');
+ };
+ next();
+};
+
+/* Speed round */
+G.speed=()=>{
+ let left=S.set.speed,combo=0,cur=null,truth=false,busy=false;
+ B().innerHTML=`<div class="board"><div class="timer" id="tm">${left}</div><div class="pic" id="sp"></div><div class="word es" id="sw"></div><div class="word" style="font-size:26px" id="sk"></div><div class="row"><button class="dan" id="nB" style="min-width:130px">✗ არასწორი</button><button class="okb" id="yB" style="min-width:130px">✓ სწორი</button></div><p class="fb" id="sfb">ისრები ← → კლავიატურაზეც მუშაობს</p></div>`;
+ const deal=()=>{cur=pick(1)[0];truth=Math.random()<.5;const shown=truth?cur:others(cur,1,'ka')[0];$('#sp').textContent=truth?cur.pic:'❔';$('#sw').textContent=cur.es;$('#sk').textContent='= '+shown.ka;busy=false};
+ const ans=yes=>{if(busy||left<=0)return;busy=true;const ok=yes===truth;mark(cur,ok);if(ok){combo++;sess.score+=combo>=5?2:1}else{combo=0}score();
+  const f=$('#sfb');f.className='fb '+(ok?'good':'bad');f.textContent=ok?(combo>=5?'კომბო ×2! ':'')+'სწორია':'არა: '+cur.es+' = '+cur.ka;later(deal,ok?250:900)};
+ $('#yB').onclick=()=>ans(true);$('#nB').onclick=()=>ans(false);
+ const key=e=>{if(!document.body.classList.contains('playing')||sess?.id!=='speed'){document.removeEventListener('keydown',key);return}if(e.key==='ArrowRight')ans(true);if(e.key==='ArrowLeft')ans(false)};
+ document.addEventListener('keydown',key);
+ const iv=setInterval(()=>{left--;const t=$('#tm');if(t)t.textContent=left;if(left<=0){document.removeEventListener('keydown',key);finish(sess.score,'ქულა '+S.set.speed+' წამში')}},1000);timers.push(iv);
+ deal();
+};
+
+/* ---- boot ---- */
+const boot=()=>{buildAll();$('#slow').checked=!!S.slow;$('#auto').checked=S.auto!==false;renderHome();
+ $('#sync').textContent='პროგრესი ინახება ამ მოწყობილობაზე';
+ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});};
+boot();
+}
+</script>
+</body>
+</html>
