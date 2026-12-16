@@ -679,7 +679,7 @@ G.flash=()=>{
    B().innerHTML=progress()+`<div class="board flip" id="card" tabindex="0" role="button" aria-label="გადააბრუნე"><div class="pic">${esc(w.pic)}</div>`+
    (dir==='es'?`<div class="word es">${esc(w.es)}</div>${open?`<div class="word" style="font-size:26px">${esc(w.ka)}</div>`:''}`:`<div class="word">${esc(w.ka)}</div>${open?`<div class="word es" style="color:var(--blue)">${esc(w.es)}</div>`:''}`)+
    `<div class="row" style="margin-top:6px">${dir==='es'||open?sayBtn(w.es):''}</div>`+
-   (open?(hasTip(w)?tipHtml(w):'')+`<div class="row">${[[1,'dan','არ ვიცოდი'],[2,'','ძლივს'],[3,'okb','ვიცოდი'],[4,'pri','ადვილი']].map(([g,c,t])=>`<button class="${c}" data-r="${g}">${t}<small style="display:block;font-size:13px;opacity:.85">${nextIn(w,g)}</small></button>`).join('')}</div>`:`<p class="sub">დააჭირე ბარათს, რომ გადააბრუნო</p>`)+
+   (open?(hasTip(w)?tipHtml(w):'')+`<div class="row">${[[1,'dan','არ ვიცოდი'],[2,'','თითქმის ვიცი'],[3,'okb','ვიცოდი'],[4,'pri','ადვილია']].map(([g,c,t])=>`<button class="${c}" data-r="${g}">${t}<small style="display:block;font-size:13px;opacity:.85">${nextIn(w,g)}</small></button>`).join('')}</div>`:`<p class="sub">დააჭირე ბარათს, რომ გადააბრუნო</p>`)+
    `</div><div class="row"><button id="dirB">${dir==='es'?'მიმართულება: ესპანური → ქართული':'მიმართულება: ქართული → ესპანური'}</button></div>`;
    $('#card').onclick=e=>{if(e.target.closest('button'))return;if(!open){open=true;if(S.auto)speak(w.es);draw()}};
    $('#card').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&!open){e.preventDefault();open=true;if(S.auto)speak(w.es);draw()}};
