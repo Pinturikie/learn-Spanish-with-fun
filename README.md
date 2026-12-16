@@ -3,7 +3,7 @@
 უფასო, ღია კოდის აპი ტურისტული ესპანურის სასწავლად ქართულენოვანთათვის.
 A free, open-source app for Georgian speakers learning tourist-level Spanish.
 
-**▶ თამაში / Play:** https://pinturikie.github.io/spanish-games/
+**▶ თამაში / Play:** https://pinturikie.github.io/Spanish-games/
 
 ## რა არის შიგნით
 
